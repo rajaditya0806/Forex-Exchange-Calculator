@@ -1,0 +1,319 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>HACKATHON PROJECT - Transfer Calculator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@600&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#93000a",
+                        "surface-bright": "#31394d",
+                        "tertiary": "#f7bd3e",
+                        "surface-variant": "#2d3449",
+                        "on-secondary-container": "#aeb9d0",
+                        "inverse-on-surface": "#283044",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "inverse-primary": "#4953bc",
+                        "on-secondary-fixed-variant": "#3c475a",
+                        "surface-container-highest": "#2d3449",
+                        "on-primary": "#131e8c",
+                        "surface-container-high": "#222a3d",
+                        "tertiary-fixed-dim": "#f7bd3e",
+                        "surface-container-lowest": "#060e20",
+                        "on-tertiary-fixed-variant": "#5d4200",
+                        "outline": "#908f9e",
+                        "on-background": "#dae2fd",
+                        "inverse-surface": "#dae2fd",
+                        "secondary-fixed-dim": "#bcc7de",
+                        "secondary-fixed": "#d8e3fb",
+                        "on-secondary": "#263143",
+                        "on-error": "#690005",
+                        "primary-fixed": "#e0e0ff",
+                        "surface-tint": "#bdc2ff",
+                        "on-secondary-fixed": "#111c2d",
+                        "on-primary-fixed": "#000767",
+                        "secondary": "#bcc7de",
+                        "tertiary-container": "#c08d00",
+                        "secondary-container": "#3e495d",
+                        "primary-fixed-dim": "#bdc2ff",
+                        "tertiary-fixed": "#ffdea3",
+                        "on-tertiary-container": "#3e2b00",
+                        "primary-container": "#818cf8",
+                        "on-surface": "#dae2fd",
+                        "surface-dim": "#0b1326",
+                        "surface-container": "#171f33",
+                        "on-primary-fixed-variant": "#2f3aa3",
+                        "on-tertiary": "#402d00",
+                        "on-tertiary-fixed": "#261900",
+                        "surface-container-low": "#131b2e",
+                        "outline-variant": "#454653",
+                        "on-surface-variant": "#c6c5d5",
+                        "primary": "#bdc2ff",
+                        "on-primary-container": "#101b8a",
+                        "background": "#0b1326",
+                        "surface": "#0b1326"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "sm": "8px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px",
+                        "xl": "40px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Manrope"],
+                        "label-caps": ["JetBrains Mono"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Manrope"],
+                        "headline-xl": ["Manrope"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    },
+                    "boxShadow": {
+                        "extruded": "4px 4px 8px rgba(255, 255, 255, 0.05), -4px -4px 8px rgba(0, 0, 0, 0.4)",
+                        "recessed": "inset 4px 4px 8px rgba(0, 0, 0, 0.5), inset -4px -4px 8px rgba(255, 255, 255, 0.03)",
+                        "floating": "0px 20px 40px rgba(0,0,0,0.6)",
+                        "nav-bar": "shadow-[8px_8px_16px_rgba(0,0,0,0.4),-4px_-4px_12px_rgba(255,255,255,0.03)]",
+                        "footer": "shadow-[inset_6px_6px_12px_rgba(0,0,0,0.4),inset_-2px_-2px_8px_rgba(255,255,255,0.02)]"
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .extruded-card {
+            box-shadow: 4px 4px 8px rgba(255, 255, 255, 0.05), -4px -4px 8px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .recessed-input {
+            box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.5), inset -4px -4px 8px rgba(255, 255, 255, 0.03);
+            background-color: transparent;
+        }
+        .recessed-input:focus {
+            outline: none;
+            border-color: #bdc2ff; /* primary */
+        }
+        .btn-primary {
+            box-shadow: 4px 4px 8px rgba(255, 255, 255, 0.05), -4px -4px 8px rgba(0, 0, 0, 0.4);
+        }
+        .btn-primary:active {
+            box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.5), inset -4px -4px 8px rgba(255, 255, 255, 0.03);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar (from Shared Components) -->
+<nav class="bg-surface w-full top-0 sticky shadow-nav-bar z-50">
+<div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+<div class="text-xl font-semibold tracking-tight text-primary-fixed-dim">
+                HACKATHON PROJECT
+            </div>
+<div class="hidden md:flex gap-8 font-body font-medium text-inverse-on-surface">
+<!-- Assuming no direct match for Calculator, applying inactive to all or picking one? User said "Calculator desktop screen", which isn't in nav. Let's make none active or pick Loan arbitrarily. The instructions say "suppress the navigation to prioritize the content canvas" if not a top-level destination. But user explicitly asked for: "Top navigation bar with 'Loan', 'Investment', 'Savings' links...". So I must render it. -->
+<a class="text-outline pb-1 hover:text-primary-fixed-dim transition-colors" href="#">Loan</a>
+<a class="text-outline pb-1 hover:text-primary-fixed-dim transition-colors" href="#">Investment</a>
+<a class="text-outline pb-1 hover:text-primary-fixed-dim transition-colors" href="#">Savings</a>
+</div>
+<div class="flex items-center gap-4 text-primary-fixed-dim">
+<button class="active:scale-95 transition-transform duration-200 hover:text-primary-fixed-dim transition-colors cursor-pointer p-2 rounded-full extruded-card active:shadow-recessed flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</button>
+<button class="active:scale-95 transition-transform duration-200 hover:text-primary-fixed-dim transition-colors cursor-pointer p-2 rounded-full extruded-card active:shadow-recessed flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden border border-[rgba(255,255,255,0.05)] extruded-card ml-2">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="A futuristic stylized portrait of a user profile avatar. Dark dimensional aesthetics with subtle neon glow on the edges. Minimalist and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP1z5fh8W6lLv2aE9uxAacm4HsMpsILzYpTLEDPK3xVwadH2W4GPYyYsacuk24cUNmsLTqxaLFdOjtXfRvzNW-3GdYzB1uE43Y0Szf_pGqhi_cMWv9JiN7niGvAm5XLE7_2twvUWGJbVHOLswGzQpMDyln8KnEv1c3ZPOgvNuUOsFmmJ4yS7KieU2OvRyanZZ2qVg7xP2RX78zV48pZ6sGrDze_D5d8iIm43Qv6oDyc16vP6D_RC3O">
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow flex flex-col items-center justify-center py-20 px-4 md:px-margin-desktop w-full max-w-7xl mx-auto gap-gutter">
+<!-- Headers -->
+<div class="text-center max-w-3xl mb-8">
+<h1 class="font-headline-xl text-headline-xl text-on-surface mb-6">
+                Financial Planning, Simplified.
+            </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Calculate your exact net payout with real-time mid-market rates and transparent fee structures. No hidden costs, just clear financial visibility.
+            </p>
+</div>
+<!-- Calculator Layout -->
+<div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Section: Input Form -->
+<div class="col-span-1 lg:col-span-5 bg-surface-container rounded-xl p-8 extruded-card flex flex-col gap-6">
+<h2 class="font-label-caps text-label-caps text-primary uppercase">Transfer Calculator</h2>
+<div class="flex flex-col gap-4">
+<div class="flex flex-col gap-2">
+<label class="font-body-sm text-body-sm text-on-surface-variant">Gross Amount (USD)</label>
+<div class="relative w-full">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">$</span>
+<input id="gross-amount" class="w-full bg-surface-dim border border-transparent rounded-lg py-3 pl-8 pr-4 text-on-surface font-body-md recessed-input focus:border-primary transition-colors" type="text" value="1,000.00">
+</div>
+
+<p class="text-[12px] text-error/80 font-medium pl-1 mt-1">
+    * The minimum amount should be 35.9 USD as per bank.
+</p>
+</div>
+<div class="flex flex-col gap-2">
+
+<div class="relative w-full">
+
+
+</div>
+</div>
+</div>
+<button id="calculate-btn" class="mt-4 w-full bg-primary-container text-on-primary-container font-body-md font-medium py-4 rounded-lg btn-primary transition-all flex justify-center items-center gap-2">
+                    CALCULATE TRANSFER
+                    <span class="material-symbols-outlined text-lg" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Right Section: Results -->
+<div class="col-span-1 lg:col-span-7 flex flex-col gap-gutter">
+<!-- Primary Result Card -->
+<div class="bg-surface-container rounded-xl p-8 extruded-card flex flex-col sm:flex-row justify-between items-center sm:items-start gap-6 border-l-4 border-l-primary">
+<div class="flex flex-col gap-2 w-full">
+<div class="flex justify-between items-center w-full">
+<span class="font-label-caps text-label-caps text-on-surface-variant">NET PAYOUT IN INR</span>
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full font-label-caps text-[10px] recessed-input border border-primary/20">Guaranteed Rate</span>
+</div>
+<h3 class="font-headline-xl text-headline-xl text-on-surface mt-2" >₹ <span id="net-payout">78,490</span></h3>
+</div>
+</div>
+<!-- Breakdown Card -->
+<div class="bg-surface-container rounded-xl p-8 extruded-card flex flex-col gap-6">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-2">TRANSFER BREAKDOWN</h3>
+<div class="flex flex-col gap-4 font-body-sm text-body-sm">
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Mid-Market Value</span>
+<span class="text-on-surface">₹<span id="mid-market">83,000</span></span>
+</div>
+<div class="w-full h-px bg-outline-variant/30 my-2"></div>
+<div class="flex justify-between items-center">
+<span class="text-error">FX Markup Fee</span>
+<span class="text-error">-₹<span id="fx-fee">510.00</span></span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-error">SWIFT Fee</span>
+<span class="text-error">-<span id="swift-fee">2,087.50</span></span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-error">Local Receiving Fee</span>
+<span class="text-error">-₹<span id="local-fee">835.00</span></span>
+</div>
+<div class="w-full h-px bg-outline-variant/30 my-2"></div>
+<div class="flex justify-between items-center p-4 bg-surface-dim rounded-lg recessed-input mt-2">
+<span class="font-medium text-on-surface">TOTAL FEES</span>
+<span class="font-medium text-tertiary">₹<span id="total-fees">5,010.00</span></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer (from Shared Components) -->
+<footer class="bg-surface w-full py-12 shadow-footer mt-auto border-t border-[rgba(255,255,255,0.02)]">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 max-w-7xl mx-auto space-y-4 md:space-y-0">
+<div class="font-body text-sm text-outline">
+                © 2024 Silk Finance. All rights reserved.
+            </div>
+<div class="flex gap-6 font-body text-sm text-outline">
+<a class="hover:text-primary-fixed-dim transition-colors cursor-pointer" href="#">Terms of Service</a>
+<a class="hover:text-primary-fixed-dim transition-colors cursor-pointer" href="#">Privacy Policy</a>
+<a class="hover:text-primary-fixed-dim transition-colors cursor-pointer" href="#">Regulatory Disclosure</a>
+</div>
+</div>
+</footer>
+<script>
+    // 1. Listen for the button click
+    document.getElementById('calculate-btn').addEventListener('click', async () => {
+        
+        // Change button text so the user knows it's loading
+        const btn = document.getElementById('calculate-btn');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = 'CALCULATING...';
+
+        // 2. Get the number typed into the input box
+        let rawInput = document.getElementById('gross-amount').value;
+        // Remove commas just in case the user typed "1,000" instead of "1000"
+        let amount = parseFloat(rawInput.replace(/,/g, ''));
+
+        // ---> ADD THESE 5 LINES RIGHT HERE <---
+        if (amount <= 35.9) {
+            alert("Please enter an amount greater than $35.90. Traditional bank fees will completely consume transfers smaller than this!");
+            btn.innerHTML = originalText;
+            return; // This stops the code from continuing
+        }
+        // ---------------------------------------
+
+
+        // 3. Prepare the data package to send to FastAPI
+        const payload = {
+            source_currency: "USD",
+            target_currency: "INR",
+            gross_amount: amount,
+            method: "traditional_bank"
+        };
+
+        try {
+            // 4. Send the request to your local Python server
+            const response = await fetch('http://127.0.0.1:8000/calculate-payout', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to calculate. Is the backend running?");
+            }
+
+            // 5. Unpack the math results sent back by Python
+            const data = await response.json();
+
+            // 6. Update the HTML with the new real numbers!
+            document.getElementById('net-payout').innerText = data.net_payout.toLocaleString();
+            document.getElementById('mid-market').innerText = data.mid_market_value.toLocaleString();
+            document.getElementById('fx-fee').innerText = data.fx_markup_fee.toLocaleString();
+            document.getElementById('swift-fee').innerText = data.swift_fee.toLocaleString();
+            document.getElementById('local-fee').innerText = data.local_receiving_fee.toLocaleString();
+            document.getElementById('total-fees').innerText = data.total_fees_deducted.toLocaleString();
+
+        } catch (error) {
+            console.error("Error:", error);
+            alert("Could not connect to the backend. Make sure Uvicorn is running!");
+        } finally {
+            // Reset the button text when done
+            btn.innerHTML = originalText;
+        }
+    });
+</script>
+
+</body></html>
